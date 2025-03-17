@@ -19,7 +19,7 @@ const UserCard = ({ user }) => {
   const { _id, firstName, lastName, age, gender, photoUrl, about } = user;
   return (
     <div className="card bg-base-300 w-96 shadow-xl">
-      <figure>
+      <figure className="object-scale-down">
         <img src={photoUrl} alt="Please provide a valid photoUrl" />
       </figure>
       <div className="card-body">

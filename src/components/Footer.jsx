@@ -45,7 +45,7 @@ const Footer = () => {
             </svg>
           </a>
           <a
-            href="https://youtu.be/dQw4w9WgXcQ?feature=shared"
+            href="https://youtu.be/xvFZjo5PgG0?si=jgnBN3CL2p30Q0lj"
             target="_blank"
             referrerPolicy="noopener noreferrer"
           >
@@ -60,7 +60,7 @@ const Footer = () => {
             </svg>
           </a>
           <a
-            href="https://youtu.be/dQw4w9WgXcQ?feature=shared"
+            href="https://youtu.be/xvFZjo5PgG0?si=jgnBN3CL2p30Q0lj"
             target="_blank"
             referrerPolicy="noopener noreferrer"
           >

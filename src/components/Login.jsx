@@ -11,6 +11,7 @@ const Login = () => {
   const [emailId, setEmailId] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const submitLogin = async () => {
@@ -110,14 +111,26 @@ const Login = () => {
             <div className="label">
               <span className="label-text">Password</span>
             </div>
-            <input
-              type="text"
-              placeholder="Enter your password!"
-              className="input input-bordered w-full max-w-xs text-white"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
+            <div className="relative">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                placeholder="Enter your password!"
+                className="input input-bordered w-full max-w-xs text-white"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setShowPassword((pwd) => !pwd);
+                }}
+                className="absolute right-0 h-full"
+              >
+                {showPassword ? '🙈' : '🙉'}
+              </button>
+            </div>
           </label>
           {error && <p className="text-error">{error}</p>}
           <div className="card-actions justify-end my-4">
