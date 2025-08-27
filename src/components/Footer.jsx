@@ -1,31 +1,6 @@
-import { Link } from 'react-router';
 const Footer = () => {
   return (
     <footer className="footer mt-auto bg-base-300 text-base-content p-10">
-      <nav>
-        <h6 className="footer-title">Legal</h6>
-        <Link to="privacyPolicy" className="link link-hover">
-          Privacy Policy
-        </Link>
-        <Link to="termsAndConditions" className="link link-hover">
-          Terms & Conditions
-        </Link>
-        <Link to="cancelAndRefund" className="link link-hover">
-          Cancellations & Refunds
-        </Link>
-        <Link to="shipping" className="link link-hover">
-          Shipping & Delivery
-        </Link>
-      </nav>
-      <nav>
-        <h6 className="footer-title">Company</h6>
-        <Link to="aboutUs" className="link link-hover">
-          About us
-        </Link>
-        <Link to="contactUs" className="link link-hover">
-          Contact
-        </Link>
-      </nav>
       <nav>
         <h6 className="footer-title">Social</h6>
         <div className="grid grid-flow-col gap-4">

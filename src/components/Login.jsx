@@ -126,7 +126,7 @@ const Login = () => {
                   e.preventDefault();
                   setShowPassword((pwd) => !pwd);
                 }}
-                className="absolute right-0 h-full"
+                className="absolute right-1 h-full"
               >
                 {showPassword ? '🙈' : '🙉'}
               </button>

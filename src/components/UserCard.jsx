@@ -2,6 +2,7 @@ import { BASE_URL } from '../utils/constants';
 import axios from 'axios';
 import { removeUserFromFeed } from '../utils/feedSlice';
 import { useDispatch } from 'react-redux';
+
 const UserCard = ({ user }) => {
   const dispatch = useDispatch();
   const handleRequest = async (status, userId) => {
@@ -19,7 +20,7 @@ const UserCard = ({ user }) => {
   const { _id, firstName, lastName, age, gender, photoUrl, about } = user;
   return (
     <div className="card bg-base-300 w-96 shadow-xl">
-      <figure className="object-scale-down">
+      <figure>
         <img src={photoUrl} alt="Please provide a valid photoUrl" />
       </figure>
       <div className="card-body">

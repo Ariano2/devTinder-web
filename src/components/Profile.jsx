@@ -79,22 +79,21 @@ const Profile = () => {
               />
             </label>
             <select
-              defaultValue={user.gender}
+              defaultValue={user?.gender || 'Choose a Gender'}
               onChange={(e) => {
                 setGender(e.target.value);
               }}
               className="select select-primary mt-4 w-full max-w-xs"
             >
-              <option value="select" disabled>
-                Gender
-              </option>
+              <option value="select">Choose a Gender</option>
               <option value="male">male</option>
               <option value="female">female</option>
-              <option value="other">other</option>
             </select>
             <label className="form-control w-full max-w-xs">
               <div className="label">
-                <span className="label-text">photoUrl</span>
+                <span className="label-text">
+                  photo Url (provide a url to your photo!)
+                </span>
               </div>
               <input
                 type="url"

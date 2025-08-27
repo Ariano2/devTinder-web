@@ -32,10 +32,14 @@ const Feed = () => {
       </div>
     );
   return (
-    <div className="stack mx-auto my-10">
+    <div className="stack my-10 mx-auto">
       {feed &&
         feed.map((user, index) => {
-          return <UserCard key={feed[index]._id} user={feed[index]} />;
+          return (
+            <div key={feed[index]._id + '1'}>
+              <UserCard key={feed[index]._id} user={feed[index]} />
+            </div>
+          );
         })}
     </div>
   );
