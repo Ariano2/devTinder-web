@@ -1,84 +1,149 @@
 import axios from 'axios';
 import { BASE_URL } from '../utils/constants';
-import { useEffect } from 'react';
-import { addConnections } from '../utils/connectionSlice';
+import { useEffect, useState } from 'react';
+import {
+  setFollowers,
+  setFollowing,
+  addFollowingUser,
+  removeFollowingUser,
+} from '../utils/connectionSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router';
+import UserCard from './UserCard';
 
 const Connections = () => {
   const dispatch = useDispatch();
-  const connections = useSelector((store) => store.connections);
-  const getConnections = async () => {
+  const { followers, following } = useSelector((store) => store.connections);
+  const [activeTab, setActiveTab] = useState('following');
+
+  useEffect(() => {
+    axios
+      .get(BASE_URL + '/follow/followers', { withCredentials: true })
+      .then((res) => dispatch(setFollowers(res.data.followers)))
+      .catch((err) => console.error(err));
+    axios
+      .get(BASE_URL + '/follow/following', { withCredentials: true })
+      .then((res) => dispatch(setFollowing(res.data.following)))
+      .catch((err) => console.error(err));
+  }, []);
+
+  const handleUnfollow = async (userId) => {
     try {
-      const res = await axios.get(BASE_URL + '/user/connections', {
+      await axios.delete(BASE_URL + '/follow/' + userId, {
         withCredentials: true,
       });
-      dispatch(addConnections(res.data.connections));
+      dispatch(removeFollowingUser(userId));
     } catch (err) {
-      console.error(err.message);
+      console.error(err);
     }
   };
-  useEffect(() => {
-    getConnections();
-  }, []);
-  if (!connections) return;
-  if (connections.length === 0) {
-    return (
-      <div className="flex flex-col gap-10 items-center my-10 mx-10 text-2xl font-bold">
-        <h1>You have no Connections, Yet!</h1>
-        <p className="text-xl">
-          Please head over to the feed to find friends and make new connections
-        </p>
-      </div>
-    );
-  }
+
+  const handleFollowBack = async (targetUser) => {
+    try {
+      await axios.post(
+        BASE_URL + '/follow/' + targetUser._id,
+        {},
+        { withCredentials: true }
+      );
+      dispatch(addFollowingUser(targetUser));
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  if (!followers || !following) return;
+
+  const followingIds = new Set(following.map((u) => u._id));
+  const followerIds = new Set(followers.map((u) => u._id));
+  const isMutual = (id) => followingIds.has(id) && followerIds.has(id);
+  const list = activeTab === 'following' ? following : followers;
+
   return (
-    <div className="flex flex-col items-center gap-10 justify-center my-10">
-      <h1>Connections</h1>
-      <ul className="flex flex-col gap-10 text-base-content mx-[1%] md:mx-[10%]">
-        {connections.map((connection) => {
-          const user = connection.fromUserId?._id
-            ? connection.fromUserId
-            : connection.toUserId;
-
-          if (!user?._id) return; // If no user data exists, skip this item.
-
-          const { firstName, lastName, about, photoUrl, age, gender } = user;
-          const _id = connection._id;
-          {
-            /* get userID here and pass that to the parameters down there */
-          }
-          const userId = connection.fromUserId._id || connection.toUserId._id;
-          // console.log(userId);
-          // console.log(connection);
-
-          return (
-            <li key={_id} className="card lg:card-side bg-base-300 shadow-xl">
-              <figure className="w-full h-64 md:h-80">
-                {' '}
-                {/* Set flexible height */}
-                <img
-                  className="w-full h-full object-cover" // Let the image fill the container without glitch
-                  src={photoUrl}
-                  alt="Connection's Profile Photo"
-                />
-              </figure>
-              <div className="card-body">
-                <h2 className="card-title">{firstName + ' ' + lastName}</h2>
-                {age && gender && (
-                  <p className="text-sm md:text-lg">{age + ', ' + gender}</p>
-                )}
-                <p className="text-sm md:text-lg">{about}</p>
-                <div className="card-actions justify-end">
-                  <Link to={'/chat/' + userId}>
-                    <button className="btn btn-primary">Chat</button>
-                  </Link>
-                </div>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+    <div className="flex flex-col items-center gap-6 my-10">
+      <div role="tablist" className="tabs tabs-boxed">
+        <a
+          role="tab"
+          className={`tab ${activeTab === 'following' ? 'tab-active' : ''}`}
+          onClick={() => setActiveTab('following')}
+        >
+          Following ({following.length})
+        </a>
+        <a
+          role="tab"
+          className={`tab ${activeTab === 'followers' ? 'tab-active' : ''}`}
+          onClick={() => setActiveTab('followers')}
+        >
+          Followers ({followers.length})
+        </a>
+      </div>
+      {list.length === 0 ? (
+        <div className="flex flex-col gap-4 items-center my-10 text-2xl font-bold text-center mx-10">
+          <h1>
+            {activeTab === 'following'
+              ? "You aren't following anyone yet"
+              : 'No followers yet'}
+          </h1>
+          <p className="text-xl font-normal">
+            {activeTab === 'following' ? (
+              <>
+                Head over to{' '}
+                <Link to="/discover" className="link">
+                  Discover
+                </Link>{' '}
+                to find people to follow
+              </>
+            ) : (
+              'Share your profile to get followers'
+            )}
+          </p>
+        </div>
+      ) : (
+        <div className="flex flex-wrap gap-6 justify-center max-w-4xl px-4">
+          {list.map((u) => (
+            <UserCard
+              key={u._id}
+              user={u}
+              actions={
+                activeTab === 'following' ? (
+                  <>
+                    <button
+                      onClick={() => handleUnfollow(u._id)}
+                      className="btn btn-secondary btn-sm"
+                    >
+                      Unfollow
+                    </button>
+                    {isMutual(u._id) && (
+                      <Link to={'/chat/' + u._id} state={{ targetUser: u }}>
+                        <button className="btn btn-primary btn-sm">
+                          Chat
+                        </button>
+                      </Link>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    {!followingIds.has(u._id) && (
+                      <button
+                        onClick={() => handleFollowBack(u)}
+                        className="btn btn-primary btn-sm"
+                      >
+                        Follow Back
+                      </button>
+                    )}
+                    {isMutual(u._id) && (
+                      <Link to={'/chat/' + u._id} state={{ targetUser: u }}>
+                        <button className="btn btn-primary btn-sm">
+                          Chat
+                        </button>
+                      </Link>
+                    )}
+                  </>
+                )
+              }
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 };

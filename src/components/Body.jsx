@@ -9,7 +9,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 const Body = () => {
-  const theme = useSelector((store) => store.theme) || 'light';
+  const theme = useSelector((store) => store.theme);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const userData = useSelector((store) => store.user);
@@ -33,8 +33,8 @@ const Body = () => {
   }, []);
   const setTheme = (theme) => {
     const rootHTML = document.querySelector('html');
-    if (theme === 'light') rootHTML?.setAttribute('data-theme', 'cyberpunk');
-    else rootHTML?.setAttribute('data-theme', 'dark');
+    if (theme === 'light') rootHTML?.setAttribute('data-theme', 'socialhub');
+    else rootHTML?.setAttribute('data-theme', 'socialhubdark');
   };
   useEffect(() => {
     setTheme(theme);
