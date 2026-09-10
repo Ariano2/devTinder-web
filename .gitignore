@@ -24,3 +24,4 @@ dist-ssr
 *.sw?
 .claude
 FRONTEND_MIGRATION.md
+NOTES_PWA_AND_ROBOTS.md

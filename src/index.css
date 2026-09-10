@@ -1,3 +1,40 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+ * New design tokens ("Wavelength" direction), added ahead of the DaisyUI
+ * removal. Not consumed by any component yet — this is just the palette.
+ *
+ * Scoped to the data-theme values Body.jsx already sets today
+ * (socialhub / socialhubdark, still DaisyUI theme names). When DaisyUI is
+ * dropped in a later phase, Body.jsx will switch to setting data-theme to
+ * plain "light" / "dark", and these selectors should be renamed to match.
+ */
+:root {
+  --color-bg: #eef0fa;
+  --color-surface: #ffffff;
+  --color-text: #1e1b2e;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #4f46e5;
+  --color-accent-hover: #6366f1;
+  --color-badge-bg: #eef2ff;
+  --color-badge-text: #4f46e5;
+  --shadow-card: 0 8px 24px -8px rgb(79 70 229 / 0.12);
+  --radius-card: 1.25rem;
+  --radius-pill: 9999px;
+}
+
+[data-theme='socialhubdark'] {
+  --color-bg: #12101f;
+  --color-surface: #1a1b2e;
+  --color-text: #e5e7eb;
+  --color-text-muted: #9ca3af;
+  --color-border: #2a2b45;
+  --color-accent: #818cf8;
+  --color-accent-hover: #a78bfa;
+  --color-badge-bg: #312e5c;
+  --color-badge-text: #c7d2fe;
+  --shadow-card: 0 8px 24px -8px rgb(0 0 0 / 0.4);
+}
